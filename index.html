@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine Alert 💘</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ff5f9e, #ffc3d9);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding-top: 60px;
+      color: #333;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 320px;
+      margin: auto;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ff2f7a;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e6005c;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <h2>🚨 Valentine’s Emergency 🚨</h2>
+    <p>You have been selected for a very important role.</p>
+    <p><strong>Question:</strong></p>
+    <p>Will you be MY Valentine? 😌💖</p>
+
+    <button onclick="yes()">YES BABY 😍</button>
+    <button onclick="wrong()">NO 😐</button>
+  </div>
+
+  <script>
+    function wrong() {
+      alert("WRONG ANSWER ❌😤 Try again.");
+    }
+
+    function yes() {
+      document.getElementById("card").innerHTML = `
+        <h2>🎉 CORRECT 🎉</h2>
+        <p>You chose wisely 😏</p>
+        <p>Congratulations!</p>
+        <p>You are officially:</p>
+        <p><strong>My Valentine 💘</strong></p>
+        <p>Prize includes:</p>
+        <p>💋 kisses<br>🤗 cuddles<br>🔥 spicy moments<br>👶 childish love forever</p>
+        <p>Happy Valentine’s Day, baby ❤️</p>
+      `;
+    }
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Quiz 💖</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(to right, #ff5f9e, #ffc3d9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    position: relative;
+  }
+
+  button {
+    margin: 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #ff2f7a;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    min-width: 120px;
+    transition: transform 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    background-color: #e6005c;
+  }
+
+  #animationLayer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .character {
+    position: absolute;
+    bottom: 0;
+    width: 80px;
+  }
+
+  .bubble {
+    position: absolute;
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 2px solid pink;
+    font-size: 14px;
+    opacity: 0;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 30px;
+    color: red;
+  }
+
+  #countdown {
+    font-size: 25px;
+    color: red;
+    position: absolute;
+    top: 5px; right: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div id="countdown"></div>
+  <h2>💖 Valentine Quiz 💖</h2>
+  <div id="animationLayer">
+    <img src="girl.png" id="girl" class="character" style="left:0; bottom:0;">
+    <img src="boy.png" id="boy" class="character" style="left:60%; bottom:0;">
+    <div id="bubble" class="bubble"></div>
+  </div>
+  <p id="question"></p>
+  <div id="buttons"></div>
+</div>
+
+<!-- Sound Effects -->
+<audio id="kissSound" src="kiss.mp3"></audio>
+<audio id="slapSound" src="slap.mp3"></audio>
+
+<script>
+const quiz = [
+  {q:"When was our first meet?", options:{a:"Event",b:"Club",c:"Kachapi"}, correct:"a"},
+  {q:"What was your first impression on me?", options:{a:"Eyes",b:"Smile",c:"Dance"}, correct:"all"},
+  {q:"When did you convince your love to me?", options:{a:"March 12",b:"March 3",c:"March 13"}, correct:"c"},
+  {q:"What was your first gift you have given me?", options:{a:"Panda",b:"Earrings",c:"Heart"}, correct:"c"},
+  {q:"Our first pic?", options:{a:"Kachapi",b:"Club",c:"Event"}, correct:"c"},
+  {q:"Will you be my Valentine?", options:{a:"YES 😍",b:"Of course 💘",c:"Forever ❤️"}, correct:"all"}
+];
+
+let idx=0;
+const questionEl=document.getElementById("question");
+const buttonsEl=document.getElementById("buttons");
+const girl=document.getElementById("girl");
+const boy=document.getElementById("boy");
+const bubble=document.getElementById("bubble");
+const countdownEl=document.getElementById("countdown");
+const kissSound=document.getElementById("kissSound");
+const slapSound=document.getElementById("slapSound");
+
+function showCountdown(callback){
+  let count=3;
+  countdownEl.textContent=count;
+  const interval=setInterval(()=>{
+    count--;
+    if(count>0){
+      countdownEl.textContent=count;
+    }else{
+      clearInterval(interval);
+      countdownEl.textContent="";
+      callback();
+    }
+  },1000);
+}
+
+function showBubble(text,x,y){
+  bubble.textContent=text;
+  bubble.style.left=x+"px";
+  bubble.style.bottom=y+"px";
+  gsap.to(bubble,{opacity:1,duration:0.5});
+  gsap.to(bubble,{opacity:0,duration:1,delay:1.5});
+}
+
+function animateHit(){
+  slapSound.play();
+  gsap.to(girl,{x:"+=150",y:"+=50",rotation:-30,duration:0.5, yoyo:true, repeat:1});
+  gsap.to(boy,{x:"-=50",y:"+=30",rotation:10,duration:0.5, yoyo:true, repeat:1});
+  showBubble("Ouch! 😵",boy.offsetLeft,boy.offsetTop+80);
+}
+
+function animateKiss(){
+  kissSound.play();
+  gsap.to(girl,{x:"+=200",y:"+=80",scale:1.5,duration:0.7, yoyo:true, repeat:1});
+  showBubble("Mwah! 💋",girl.offsetLeft,girl.offsetTop+80);
+}
+
+function showQuestion(){
+  if(idx>=quiz.length){ return finishQuiz(); }
+  const data=quiz[idx];
+  questionEl.textContent=data.q;
+  buttonsEl.innerHTML="";
+  for(let key in data.options){
+    let btn=document.createElement("button");
+    btn.textContent=key+") "+data.options[key];
+    btn.onclick=()=>checkAnswer(key);
+    buttonsEl.appendChild(btn);
+  }
+}
+
+function checkAnswer(choice){
+  const data=quiz[idx];
+  const correct=(data.correct==="all")?true:(choice===data.correct);
+  showCountdown(()=>{
+    if(correct) animateKiss();
+    else animateHit();
+    setTimeout(()=>{
+      idx++;
+      showQuestion();
+    },2000);
+  });
+}
+
+function finishQuiz(){
+  questionEl.textContent="🎉 Surprise! 🎉";
+  buttonsEl.innerHTML="<p>💖 You are officially my Valentine forever! 💖</p>";
+  for(let i=0;i<20;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent="❤️";
+    h.style.left=Math.random()*300+"px";
+    h.style.bottom="0px";
+    document.getElementById("animationLayer").appendChild(h);
+    gsap.to(h,{y:-400,rotation:720,duration:3});
+  }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
